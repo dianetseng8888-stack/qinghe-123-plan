@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f2f6ef">
+  <title>青禾食品年度工作計畫</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #24583c;
+      --ink: #162b20;
+      --muted: #4e6458;
+      --paper: #f2f6ef;
+      --surface: #fff;
+      --line: #d6e2d9;
+      --selected: #e2efe5;
+      --danger: #8b3432;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; }
+    button, input, select { font: inherit; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #396dbe; outline-offset: 3px; }
+    .masthead { border-bottom: 1px solid var(--line); background: var(--surface); }
+    .masthead-inner, main, .tabs-inner { width: min(100%, 46rem); margin-inline: auto; }
+    .masthead-inner { padding: calc(1rem + env(safe-area-inset-top)) 1.15rem 1rem; display: flex; align-items: center; gap: .8rem; }
+    .brand-mark { width: 2.35rem; height: 2.35rem; flex: 0 0 auto; display: grid; place-items: center; border-radius: .75rem; background: var(--green); color: white; font-weight: 800; }
+    .brand-title { margin: 0; font-weight: 800; line-height: 1.25; letter-spacing: .03em; }
+    .brand-year { margin: .15rem 0 0; font-size: .875rem; color: var(--muted); }
+    main { padding: 1.3rem 1.15rem calc(6.5rem + env(safe-area-inset-bottom)); }
+    .page-heading { margin: 0 0 .85rem; font-size: clamp(1.65rem, 6vw, 2.1rem); line-height: 1.2; letter-spacing: .02em; }
+    .stack { display: grid; gap: .8rem; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: .95rem; min-width: 0; }
+    .card > :first-child { margin-top: 0; }
+    .card > :last-child { margin-bottom: 0; }
+    .card h2 { font-size: 1.125rem; line-height: 1.45; margin: .2rem 0 .65rem; overflow-wrap: anywhere; }
+    .card h3 { font-size: 1rem; margin: 0 0 .3rem; }
+    .muted, .empty { color: var(--muted); }
+    .empty { padding: 1.2rem 0; }
+    .meta { font-size: .875rem; color: var(--muted); }
+    .task-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; align-items: center; }
+    .badge { display: inline-block; padding: .15rem .55rem; border-radius: 99px; font-size: .875rem; white-space: nowrap; background: #eef1ef; color: #48544e; }
+    .badge[data-status="進行中"] { background: #fff1cc; color: #694d03; }
+    .badge[data-status="已完成"], .badge[data-status="達標"] { background: var(--selected); color: var(--green); }
+    .badge[data-status="延誤"], .badge[data-status="未達標"] { background: #fae8e7; color: var(--danger); }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem .8rem; margin: .8rem 0; }
+    .facts div { min-width: 0; }
+    .facts .full { grid-column: 1 / -1; }
+    dt { color: var(--muted); font-size: .875rem; }
+    dd { margin: .12rem 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .progress { display: flex; align-items: center; gap: .65rem; margin: .8rem 0; font-variant-numeric: tabular-nums; }
+    progress { flex: 1; min-width: 0; height: .62rem; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: var(--selected); accent-color: var(--green); }
+    progress::-webkit-progress-bar { background: var(--selected); }
+    progress::-webkit-progress-value { background: var(--green); }
+    progress::-moz-progress-bar { background: var(--green); }
+    .actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .button { border: 1px solid var(--green); background: var(--green); color: white; padding: .55rem .85rem; min-height: 2.75rem; border-radius: .65rem; font-weight: 700; }
+    .button.secondary { background: var(--surface); color: var(--green); }
+    .button:disabled { opacity: .58; cursor: default; }
+    .notice { padding: .65rem .8rem; margin: 0 0 .85rem; border-radius: .65rem; background: var(--selected); color: var(--green); overflow-wrap: anywhere; }
+    .notice.error { background: #fae8e7; color: var(--danger); }
+    .notice:empty { display: none; }
+    fieldset { display: grid; gap: .9rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+    .field { display: grid; gap: .3rem; font-weight: 700; }
+    .field input, .field select { width: 100%; min-height: 2.9rem; padding: .55rem .7rem; border: 1px solid #9fb5a8; border-radius: .6rem; color: var(--ink); background: #fff; font-weight: 400; }
+    .field select { appearance: none; padding-right: 2.1rem; background: linear-gradient(45deg, transparent 50%, var(--green) 50%) right 17px center / 6px 6px no-repeat, linear-gradient(135deg, var(--green) 50%, transparent 50%) right 11px center / 6px 6px no-repeat, #fff; }
+    .counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin: 0 0 .8rem; }
+    .counts div { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: .55rem .25rem; text-align: center; }
+    .counts dd { font-size: 1.35rem; line-height: 1.25; font-weight: 800; }
+    .section-heading { margin: .5rem 0 0; font-size: 1.15rem; }
+    .item-list { padding: 0; margin: 0; list-style: none; }
+    .item-list li { padding: .6rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    .item-list li:last-child { border-bottom: 0; }
+    .item-list li p { margin: .2rem 0 0; white-space: pre-wrap; }
+    .tabs { position: fixed; z-index: 1; inset: auto 0 0; border-top: 1px solid var(--line); background: var(--surface); padding-bottom: env(safe-area-inset-bottom); }
+    .tabs-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: .3rem .35rem; gap: .15rem; }
+    .tab { display: grid; place-items: center; text-align: center; min-height: 3.3rem; padding: .3rem .12rem; border: 0; border-radius: .6rem; color: var(--muted); background: transparent; font-size: .875rem; font-weight: 700; text-decoration: none; }
+    .tab[aria-current="page"] { color: var(--green); background: var(--selected); }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <span class="brand-mark" aria-hidden="true">禾</span>
+      <div>
+        <p class="brand-title">青禾食品年度工作計畫</p>
+        <p class="brand-year">2027 年度</p>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h1 class="page-heading" id="heading" tabindex="-1">我的任務</h1>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <section id="content" aria-labelledby="heading"></section>
+  </main>
+  <nav class="tabs" aria-label="計畫功能" hidden>
+    <div class="tabs-inner">
+      <a class="tab" href="?view=tasks" data-view="tasks">我的任務</a>
+      <a class="tab" href="?view=report" data-view="report">回報進度</a>
+      <a class="tab" href="?view=overview" data-view="overview">進度總覽</a>
+      <a class="tab" href="?view=bind" data-view="bind">綁定身分</a>
+    </div>
+  </nav>
+  <noscript>請啟用 JavaScript，並從 LINE 選單再次開啟。</noscript>
+  <script>
+    'use strict';
+
+    const LIFF_ID = '2012897968-IXmozfD0';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwAE8nOnLeroSWKcXzpiOL6l2q2coqum3S0Gog7IvR3SWsb_LS0NRGWKc31By8zYzMukw/exec';
+    const VIEWS = { tasks: '我的任務', report: '回報進度', overview: '進度總覽', bind: '綁定身分' };
+    const body = document.getElementById('content');
+    const heading = document.getElementById('heading');
+    const notice = document.getElementById('notice');
+    const tabs = document.querySelector('.tabs');
+    let directory;
+    let routeVersion = 0;
+
+    function element(tag, text, css) {
+      const node = document.createElement(tag);
+      if (text != null) node.textContent = text;
+      if (css) node.className = css;
+      return node;
+    }
+
+    function announce(text = '', error = false) {
+      notice.textContent = text;
+      notice.classList.toggle('error', error);
+    }
+
+    function button(text, action, secondary = false) {
+      const control = element('button', text, 'button' + (secondary ? ' secondary' : ''));
+      control.type = 'button';
+      if (action) control.addEventListener('click', action);
+      return control;
+    }
+
+    function linkTo(view) {
+      const url = new URL(location.href);
+      url.searchParams.set('view', view);
+      return url;
+    }
+
+    function currentView() {
+      const query = new URLSearchParams(location.search);
+      let name = query.get('view');
+      const state = query.get('liff.state');
+      if (!name && state) {
+        try { name = new URL(state, location.origin).searchParams.get('view'); }
+        catch { name = ''; }
+      }
+      return Object.prototype.hasOwnProperty.call(VIEWS, name) ? name : 'tasks';
+    }
+
+    async function api(action, fields = {}) {
+      const token = liff.getIDToken();
+      if (!token) {
+        const error = new Error('LINE 登入已逾期，請重新登入。');
+        error.code = 'LOGIN_REQUIRED';
+        throw error;
+      }
+      const url = new URL(API_URL);
+      Object.entries({ action, id_token: token, ...fields }).forEach(([key, value]) => url.searchParams.set(key, value));
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 25000);
+      try {
+        const response = await fetch(url, { credentials: 'omit', redirect: 'follow', referrerPolicy: 'no-referrer', cache: 'no-store', signal: controller.signal });
+        if (!response.ok) throw new Error('暫時無法連上計畫系統，請稍後重試。');
+        const result = await response.json();
+        if (!result.ok) {
+          const error = new Error(result.message || '這項操作暫時無法完成。');
+          error.code = result.code;
+          throw error;
+        }
+        return result.data;
+      } catch (error) {
+        if (error.name === 'AbortError' || error instanceof TypeError || error instanceof SyntaxError) {
+          throw new Error('連線未能完成，請檢查網路並重試。');
+        }
+        throw error;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function loading() {
+      body.replaceChildren(element('p', '正在讀取資料…', 'empty'));
+      body.setAttribute('aria-busy', 'true');
+    }
+
+    function showError(error, retry) {
+      body.removeAttribute('aria-busy');
+      if (error.code === 'LOGIN_REQUIRED') {
+        body.replaceChildren(button('重新登入', signIn));
+      } else {
+        body.replaceChildren(button('重試', retry, true));
+      }
+      announce(error.message, true);
+    }
+
+    function signIn() {
+      if (liff.isInClient()) {
+        location.href = 'https://liff.line.me/' + LIFF_ID + '?view=' + currentView();
+      } else {
+        if (liff.isLoggedIn()) liff.logout();
+        const redirectUri = new URL(location.pathname, location.origin);
+        redirectUri.searchParams.set('view', currentView());
+        liff.login({ redirectUri: redirectUri.href });
+      }
+    }
+
+    async function show(requested = currentView(), options = {}) {
+      const sequence = ++routeVersion;
+      const view = !directory.identity && requested !== 'bind' ? 'bind' : requested;
+      const redirected = view !== requested;
+      if (redirected || options.push) {
+        const method = redirected ? 'replaceState' : 'pushState';
+        history[method](null, '', linkTo(view));
+      }
+      heading.textContent = VIEWS[view];
+      for (const tab of tabs.querySelectorAll('.tab')) {
+        if (tab.dataset.view === view) tab.setAttribute('aria-current', 'page');
+        else tab.removeAttribute('aria-current');
+      }
+      if (options.focus) heading.focus();
+      announce(options.message || (redirected ? '請先選擇姓名並完成身分綁定。' : ''));
+      loading();
+      try {
+        if (view === 'bind') {
+          body.replaceChildren(binding());
+        } else if (view === 'overview' && !directory.identity.admin) {
+          body.replaceChildren(element('p', '進度總覽僅開放給管理者。', 'empty'));
+        } else {
+          const data = await api(view === 'overview' ? 'overview' : 'me');
+          if (routeVersion !== sequence) return;
+          const render = { tasks: taskList, report: progressReport, overview: overview }[view];
+          body.replaceChildren(render(data));
+        }
+      } catch (error) {
+        if (routeVersion !== sequence) return;
+        if (error.code === 'BIND_REQUIRED') {
+          directory.identity = null;
+          return show('bind', { push: true, message: '請先完成身分綁定。' });
+        }
+        showError(error, () => show(view));
+      } finally {
+        if (routeVersion === sequence) body.removeAttribute('aria-busy');
+      }
+    }
+
+    function statusBadge(status) {
+      const badge = element('span', status, 'badge');
+      badge.dataset.status = status;
+      return badge;
+    }
+
+    function facts(rows) {
+      const list = element('dl', null, 'facts');
+      rows.forEach(([name, value, full]) => {
+        const row = element('div', null, full ? 'full' : '');
+        row.append(element('dt', name), element('dd', value || '—'));
+        list.append(row);
+      });
+      return list;
+    }
+
+    function meter(progress) {
+      const wrapper = element('div', null, 'progress');
+      const visual = element('progress');
+      visual.max = 100;
+      visual.value = progress;
+      visual.setAttribute('aria-label', '任務完成度');
+      wrapper.append(visual, element('strong', progress + '%'));
+      return wrapper;
+    }
+
+    function statusUpdate(task, status, card) {
+      const controls = card.querySelectorAll('button');
+      controls.forEach(control => { control.disabled = true; });
+      const sequence = routeVersion;
+      announce('正在儲存…');
+      api('update', { taskId: task.id, mode: 'status', status })
+        .then(updated => {
+          if (routeVersion !== sequence) return;
+          card.replaceWith(taskCard(updated));
+          announce('已更新 ' + updated.id + ' 的狀態。');
+        })
+        .catch(error => {
+          if (routeVersion === sequence) announce(error.message, true);
+        })
+        .finally(() => controls.forEach(control => { control.disabled = false; }));
+    }
+
+    function taskCard(task) {
+      const card = element('article', null, 'card');
+      const info = element('div', null, 'task-meta');
+      info.append(element('span', task.id + ' · 目標 ' + task.objective, 'meta'), statusBadge(task.status));
+      card.append(info, element('h2', task.title), facts([
+        ['開始日', task.start], ['截止日', task.due], ['交付成果', task.deliverable, true]
+      ]), meter(task.progress));
+      const actions = element('div', null, 'actions');
+      if (task.status !== '進行中') {
+        actions.append(button(task.status === '已完成' ? '改回進行中' : '設為進行中',
+          () => statusUpdate(task, '進行中', card), true));
+      }
+      if (task.status !== '已完成') actions.append(button('標記已完成', () => statusUpdate(task, '已完成', card)));
+      if (actions.childElementCount) card.append(actions);
+      return card;
+    }
+
+    function taskList({ tasks }) {
+      if (!tasks.length) return element('p', '目前沒有指派給你的任務。', 'empty');
+      const list = element('div', null, 'stack');
+      list.append(...tasks.map(taskCard));
+      return list;
+    }
+
+    function field(label, control) {
+      const wrapper = element('label', label, 'field');
+      wrapper.append(control);
+      return wrapper;
+    }
+
+    function option(label, value, disabled = false) {
+      const item = element('option', label);
+      item.value = value;
+      item.disabled = disabled;
+      return item;
+    }
+
+    function progressReport({ tasks }) {
+      const available = tasks.filter(task => task.status !== '已完成');
+      if (!available.length) return element('p', '目前沒有可回報的未完成任務。', 'empty');
+      const form = element('form', null, 'card');
+      const controls = element('fieldset');
+      const choice = element('select');
+      const progress = element('input');
+      const note = element('input');
+      const summary = element('div');
+      const submit = button('送出進度');
+      progress.type = 'number';
+      progress.inputMode = 'numeric';
+      progress.required = true;
+      progress.min = '0';
+      progress.max = '100';
+      progress.step = '1';
+      note.type = 'text';
+      note.required = true;
+      note.maxLength = 300;
+      submit.type = 'submit';
+      choice.append(...available.map(task => option(task.id + '｜' + task.title, task.id)));
+      const populate = () => {
+        const task = available.find(item => item.id === choice.value);
+        progress.value = task.progress;
+        note.value = '';
+        summary.replaceChildren(facts([
+          ['截止日', task.due], ['狀態', task.status], ['上次完成度', task.progress + '%'],
+          ['上次更新', task.updated], ['最新備註', task.note, true]
+        ]));
+      };
+      controls.append(field('選擇任務', choice), summary, field('完成度（0～100%）', progress),
+        field('一句備註', note), submit);
+      form.append(controls);
+      choice.addEventListener('change', populate);
+      populate();
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const value = note.value.trim();
+        if (!value) {
+          announce('請填寫一句備註。', true);
+          note.focus();
+          return;
+        }
+        const sequence = routeVersion;
+        controls.disabled = true;
+        announce('正在儲存…');
+        try {
+          const saved = await api('update', { taskId: choice.value, mode: 'report', progress: progress.value, note: value });
+          if (routeVersion !== sequence) return;
+          const next = tasks.map(task => task.id === saved.id ? saved : task);
+          body.replaceChildren(progressReport({ tasks: next }));
+          announce('已回報 ' + saved.id + '｜' + saved.status + '｜' + saved.progress + '%。');
+        } catch (error) {
+          if (routeVersion === sequence) announce(error.message, true);
+        } finally {
+          controls.disabled = false;
+        }
+      });
+      return form;
+    }
+
+    function overview({ goals, checkpoints, counts, tasks, overdue }) {
+      const result = element('div', null, 'stack');
+      const stats = element('dl', null, 'counts');
+      for (const [status, count] of Object.entries(counts)) {
+        const cell = element('div');
+        cell.append(element('dt', status), element('dd', String(count)));
+        stats.append(cell);
+      }
+      result.append(stats, element('h2', '逾期任務', 'section-heading'));
+      const late = element('div', null, 'card');
+      const lateList = element('ul', null, 'item-list');
+      overdue.slice().sort((left, right) => left.due.localeCompare(right.due)).forEach(task => {
+        const item = element('li');
+        item.append(element('strong', task.title), element('p', task.owner + ' · ' + task.due + ' · ' + task.status, 'meta'));
+        lateList.append(item);
+      });
+      late.append(overdue.length ? lateList : element('p', '目前沒有逾期任務。', 'muted'));
+      result.append(late, element('h2', '目標與驗收', 'section-heading'));
+      for (const objective of [...new Set(goals.map(goal => goal.objective))]) {
+        const target = goals.filter(goal => goal.objective === objective);
+        const card = element('article', null, 'card');
+        const results = element('ul', null, 'item-list');
+        target.forEach(goal => {
+          const item = element('li');
+          const acceptance = element('p');
+          acceptance.append(statusBadge(goal.acceptance));
+          item.append(element('strong', goal.id + '　' + goal.result), acceptance);
+          results.append(item);
+        });
+        card.append(element('h3', objective + '　' + target[0].title), results);
+        const quarterly = element('details');
+        quarterly.append(element('summary', '季度檢查點'));
+        const quarterList = element('ul', null, 'item-list');
+        checkpoints.filter(item => item.objective === objective).forEach(item => {
+          const row = element('li');
+          row.append(element('strong', item.quarter + ' · ' + item.date),
+            element('p', item.expected), element('p', item.actual ? '實績：' + item.actual : '實績待登錄', 'meta'));
+          quarterList.append(row);
+        });
+        quarterly.append(quarterList);
+        card.append(quarterly);
+        result.append(card);
+      }
+      result.append(element('h2', '任務進度', 'section-heading'));
+      tasks.forEach(task => {
+        const card = element('article', null, 'card');
+        const info = element('div', null, 'task-meta');
+        info.append(element('span', task.id + ' · ' + task.owner + ' · ' + task.due, 'meta'), statusBadge(task.status));
+        card.append(info, element('h3', task.title), meter(task.progress), facts([['最新備註', task.note, true]]));
+        result.append(card);
+      });
+      return result;
+    }
+
+    function binding() {
+      const { people, identity, request, bootstrapOpen } = directory;
+      const layout = element('div', null, 'stack');
+      const headline = element('div', null, 'card');
+      if (identity) headline.append(element('h2', identity.name + '｜已綁定'));
+      else headline.append(element('h2', '選擇你的姓名'));
+      if (request) {
+        const requested = people.find(person => person.id === request.personId);
+        headline.append(element('p', '最近申請：' + (requested?.name || request.personId) + '｜' + request.status, 'muted'));
+      } else {
+        headline.append(element('p', identity ? '更換姓名須重新審核。' : '送出後，由管理者在試算表審核。', 'muted'));
+      }
+      layout.append(headline);
+      if (identity?.admin) return layout;
+      const form = element('form', null, 'card');
+      const controls = element('fieldset');
+      const choice = element('select');
+      choice.required = true;
+      choice.append(option('請選擇姓名', '', true));
+      people.forEach(person => {
+        const unavailable = (person.bound && person.id !== identity?.id) || (person.adminAccount && !bootstrapOpen);
+        choice.append(option(person.name + '｜' + person.role + '｜' + person.department + (person.bound ? '（已綁定）' : ''),
+          person.id, unavailable));
+      });
+      choice.value = '';
+      const code = element('input');
+      code.type = 'password';
+      code.autocomplete = 'off';
+      code.maxLength = 16;
+      const codeField = field('管理者一次性代碼', code);
+      codeField.hidden = true;
+      choice.addEventListener('change', () => {
+        const adminChosen = bootstrapOpen && people.some(person => person.id === choice.value && person.adminAccount);
+        codeField.hidden = !adminChosen;
+        code.required = adminChosen;
+        if (!adminChosen) code.value = '';
+      });
+      const submit = button('送出綁定申請');
+      submit.type = 'submit';
+      controls.append(field('姓名', choice), codeField, submit);
+      if (request?.status === '待審核') {
+        controls.append(button('更新審核結果', async () => {
+          const sequence = routeVersion;
+          controls.disabled = true;
+          try {
+            const updated = await api('names');
+            if (routeVersion !== sequence) return;
+            directory = updated;
+            body.replaceChildren(binding());
+            announce('已更新審核狀態。');
+          } catch (error) {
+            if (routeVersion === sequence) announce(error.message, true);
+          } finally {
+            controls.disabled = false;
+          }
+        }, true));
+      }
+      form.append(controls);
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const sequence = routeVersion;
+        controls.disabled = true;
+        announce('正在送出…');
+        try {
+          const updated = await api('bind', { personId: choice.value, bootstrapCode: code.value.trim() });
+          if (routeVersion !== sequence) return;
+          directory = updated;
+          body.replaceChildren(binding());
+          announce(directory.request?.status === '待審核' ? '申請已送出，請等待管理者審核。' : '綁定資料已更新。');
+        } catch (error) {
+          if (routeVersion === sequence) announce(error.message, true);
+        } finally {
+          controls.disabled = false;
+        }
+      });
+      layout.append(form);
+      return layout;
+    }
+
+    async function start() {
+      const firstView = currentView();
+      heading.textContent = VIEWS[firstView];
+      announce();
+      loading();
+      try {
+        if (!window.liff) throw new Error('LINE 元件未載入，請重新開啟。');
+        await liff.init({ liffId: LIFF_ID });
+        if (!liff.isLoggedIn()) {
+          body.removeAttribute('aria-busy');
+          body.replaceChildren(button('登入 LINE', signIn));
+          return;
+        }
+        directory = await api('names');
+        tabs.hidden = false;
+        return show(currentView());
+      } catch (error) {
+        showError(error, start);
+      }
+    }
+
+    tabs.addEventListener('click', event => {
+      const tab = event.target.closest('a[data-view]');
+      if (!tab || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(tab.dataset.view, { push: true, focus: true });
+    });
+    window.addEventListener('popstate', () => { if (directory) show(); });
+    window.addEventListener('DOMContentLoaded', start, { once: true });
+  </script>
+</body>
+</html>
